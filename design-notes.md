@@ -1,14 +1,15 @@
-# Forge198x — design notes (deferred capture)
+# Studio198x — design notes (deferred capture)
 
-Forge198x is **deferred** — gated on Asm198x maturity and a stable Emu198x debug
+Studio198x is **deferred** — gated on Asm198x maturity and a stable Emu198x debug
 surface. These are notes captured now per the decision's instruction to "capture
 the idea and its constraints" without building; they are a sketch for whoever
 starts the build, not a commitment to specifics. The binding *why* and the
-constraints live in [`../../decisions/forge198x-ide.md`](https://github.com/198x)
-(umbrella `decisions/forge198x-ide.md`) — read it first; this only adds the
-concrete *how* shape.
+constraints live in the umbrella decision
+[`studio198x-absorbs-forge198x.md`](https://github.com/198x/blob/main/decisions/studio198x-absorbs-forge198x.md)
+(`198x/decisions/`, which supersedes the earlier `forge198x-ide.md`) — read it
+first; this only adds the concrete *how* shape.
 
-## What Forge198x is
+## What Studio198x is
 
 The integrator: one **edit → assemble → run → debug** loop over tools the family
 already has. A thin front-end over Asm198x (assemble/disassemble) and Emu198x
@@ -20,7 +21,7 @@ tool surface already exposes to agents.
 Each stage is a call the front-end makes to an existing surface — and the same
 call an agent can make directly (that symmetry is the contract, not a bonus).
 
-1. **Edit** — vintage source (per-CPU dialect) in the editor. Forge owns only
+1. **Edit** — vintage source (per-CPU dialect) in the editor. Studio owns only
    the editing UX; the language semantics come from Asm198x.
 2. **Assemble** — invoke the `asm198x` CLI on the source. Out: the binary
    (ROM/disk image), a listing, and a symbol table. Errors map back to source
@@ -38,7 +39,7 @@ call an agent can make directly (that symmetry is the contract, not a bonus).
 
 The load-bearing seam is the **symbol/listing bridge**: Asm198x emits where each
 label and source line landed; Emu198x reports what the machine is doing at an
-address; Forge maps between them. Both halves must be stable before this is real.
+address; Studio maps between them. Both halves must be stable before this is real.
 
 ## Front-end stance
 
@@ -57,7 +58,7 @@ The playground (asm198x.github.io/playground/) is `crates/asm198x-web`, a
 came together in a day because nothing in it was new: the engine has no
 filesystem dependency, the site already checked the assembler out at its
 release tag, and Play198x had already worked out the excluded-crate pattern.
-Two things it showed are worth holding onto for Forge198x.
+Two things it showed are worth holding onto for Studio198x.
 
 **Highlighting is where a separate editor layer starts to go wrong.** Asm198x
 covers twenty-four dialects. Highlighting them with a grammar per dialect — a
@@ -70,7 +71,7 @@ directive, macro name, register, comment — with errors underlined by the same
 diagnostics the CLI prints. Highlighting, completion, go-to-definition and
 diagnostics are then one thing, the assembler answering questions about a
 buffer, and an LSP server is one transport for it with wasm another. This is
-the "Forge owns only the editing UX; the language semantics come from Asm198x"
+the "Studio owns only the editing UX; the language semantics come from Asm198x"
 line in §"The loop", taken to its end: the editor should not know what a Z80
 label looks like.
 
@@ -83,7 +84,7 @@ boundary. Asm198x's own roadmap (`decisions/roadmap-sequencing.md`) already
 lists this consumer under the name *language surface*, gated on the AST and
 staged CPU tier by CPU tier — "finish the AST for a CPU tier before the
 AST-consumers scale across it". So a `tokens` call is an Asm198x change that
-arrives per tier, not a Forge198x one, and nothing on the Forge side should
+arrives per tier, not a Studio198x one, and nothing on the Studio side should
 assume it exists yet.
 
 **Three fronts on one back.** Once the join exists, the same shell serves:
@@ -93,7 +94,7 @@ assume it exists yet.
   the integration test);
 - Code198x in-lesson editing, the unit's sample loaded, edited, assembled and
   run beside the text — the front with an audience;
-- the Forge198x workbench itself, whatever editor it extends.
+- the Studio198x workbench itself, whatever editor it extends.
 
 The edit → assemble → run half of that loop in a browser is one piece short:
 an Emu198x wasm build. The join is `assemble()`'s `bytes` and `origin` going
@@ -112,7 +113,7 @@ the assembler for tokens instead.
 ## Agent-native parity (hard rule)
 
 Every workbench capability must be reachable through Emu198x's MCP/scriptable
-surface and Asm198x's CLI — Forge adds no human-only path that bypasses the tool
+surface and Asm198x's CLI — Studio adds no human-only path that bypasses the tool
 surface. If a feature would need one, the fix is to expose it on the surface, so
 agents keep parity with the IDE. This is why the loop above is written as tool
 calls: the IDE is a presentation of them.
@@ -131,7 +132,7 @@ signals to watch:
 - **Asm198x matured past the early-subset slice** — *met as of v0.0.57
   (2026-09-02)*: twenty-four dialects across the 6502, Z80, 68xx, 68000 and
   16-bit families, differential against the reference assemblers, and a
-  browser build. Still open on the Asm198x side for Forge specifically: the
+  browser build. Still open on the Asm198x side for Studio specifically: the
   token service in §"The assembler is the language service".
 - **Emu198x's debug surface settled** — the query/step/memory/disasm/watch tools
   above stable enough to build against without churn. Not yet assessed here.
@@ -139,5 +140,5 @@ signals to watch:
   — *met*: Debug198x, the NDJSON sidecar Asm198x writes and Emu198x reads,
   frozen at v1 on 2026-08-18 and graduated to its own project.
 
-When those hold, revisit `forge198x-ide.md`, lift the deferral there, and start
-the flagship workspace.
+When those hold, lift the deferral in
+`studio198x-absorbs-forge198x.md` and start the flagship workspace.
