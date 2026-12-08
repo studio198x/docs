@@ -12,7 +12,7 @@ notes for now, not user docs.
 ## Not here
 
 - The binding decision and constraints — umbrella
-  [`../../../decisions/studio198x-absorbs-forge198x.md`](../../../decisions/studio198x-absorbs-forge198x.md).
+  [`../../decisions/studio198x-absorbs-forge198x.md`](../../decisions/studio198x-absorbs-forge198x.md).
 - Hardware facts — the umbrella [`../../reference/`](../../reference/).
 
 Empty for now; fills in when the build starts.
