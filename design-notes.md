@@ -5,8 +5,8 @@ surface. These are notes captured now per the decision's instruction to "capture
 the idea and its constraints" without building; they are a sketch for whoever
 starts the build, not a commitment to specifics. The binding *why* and the
 constraints live in the umbrella decision
-[`studio198x-absorbs-forge198x.md`](https://github.com/198x/blob/main/decisions/studio198x-absorbs-forge198x.md)
-(`198x/decisions/`, which supersedes the earlier `forge198x-ide.md`) — read it
+*Studio198x absorbs Forge198x* (private; it supersedes the earlier Forge198x IDE
+decision) — read it
 first; this only adds the concrete *how* shape.
 
 ## What Studio198x is

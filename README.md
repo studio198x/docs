@@ -14,9 +14,9 @@ Studio198x is **deferred** — gated on Asm198x, Build198x, and Emu198x surfaces
 
 ## Not here
 
-- The decision to pursue Studio198x and its constraints — the umbrella decision record `198x/decisions/studio198x-absorbs-forge198x.md`
-(binding); `forge198x-ide.md` is its superseded history.
-- Hardware facts — the umbrella `reference/` library.
+- The decision to pursue Studio198x and its constraints — the umbrella's decision *Studio198x absorbs Forge198x* (private,
+binding); it supersedes the earlier Forge198x IDE decision.
+- Hardware facts — the umbrella's private reference library.
 
 ## Design notes
 
