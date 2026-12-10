@@ -14,9 +14,9 @@ Studio198x is **deferred** — gated on Asm198x, Build198x, and Emu198x surfaces
 
 ## Not here
 
-- The decision to pursue Studio198x and its constraints — the umbrella's decision *Studio198x absorbs Forge198x* (private,
+- The decision to pursue Studio198x and its constraints — the 198x family's decision *Studio198x absorbs Forge198x* (private,
 binding); it supersedes the earlier Forge198x IDE decision.
-- Hardware facts — the umbrella's private reference library.
+- Hardware facts — the 198x family's private reference library.
 
 ## Design notes
 
